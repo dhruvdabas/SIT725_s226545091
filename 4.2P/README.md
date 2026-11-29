@@ -53,6 +53,7 @@ Example plant document:
 4.2P/
 ├── server.js            Express server, MongoDB connection, GET + POST /api/plants
 ├── seed.js              inserts the sample plants into plantCareDB.plants
+├── check-db.js          prints what is stored in plantCareDB.plants
 ├── models/
 │   └── plant.js         Mongoose schema and model (Plant)
 ├── package.json         scripts (start, seed) and dependencies (express, mongoose)
@@ -90,6 +91,7 @@ To use a different MongoDB (for example Atlas), set the `MONGODB_URI` environmen
 
 ### Check the data in the database
 
+- **npm script:** `npm run check-db` prints the database name, its collections and every document in `plants`
 - **mongosh:** `use plantCareDB` then `db.plants.find().pretty()`
 - **MongoDB Compass:** connect to `mongodb://localhost:27017`, open `plantCareDB` → `plants`
 
@@ -104,3 +106,5 @@ To use a different MongoDB (for example Atlas), set the `MONGODB_URI` environmen
 | `05-plant-saved-to-db.jpg` | After submit: "Plant added successfully" toast and 7 plants loaded |
 | `06-persisted-after-restart.jpg` | After restarting the server, the new ZZ Plant is still there (it is stored in MongoDB) |
 | `07-get-api-plants-json.jpg` | JSON response of `GET /api/plants` from the database |
+| `08-terminal-npm-start.png` | Terminal: `npm start` shows `App listening to: 3000` and `Connected to MongoDB: plantCareDB` |
+| `09-mongodb-plants-collection.png` | Terminal: `npm run check-db` lists the 7 documents stored in the `plants` collection |
