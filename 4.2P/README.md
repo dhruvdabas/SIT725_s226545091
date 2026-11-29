@@ -108,3 +108,5 @@ To use a different MongoDB (for example Atlas), set the `MONGODB_URI` environmen
 | `07-get-api-plants-json.jpg` | JSON response of `GET /api/plants` from the database |
 | `08-terminal-npm-start.png` | Terminal: `npm start` shows `App listening to: 3000` and `Connected to MongoDB: plantCareDB` |
 | `09-mongodb-plants-collection.png` | Terminal: `npm run check-db` lists the 7 documents stored in the `plants` collection |
+| `10-git-commit-push.png` | Terminal: `git add`, `git commit` and `git push` of the 4.2P work to GitHub, then `git log` |
+| `11-github-4.2P-folder.jpg` | The 4.2P folder on GitHub after the push |
