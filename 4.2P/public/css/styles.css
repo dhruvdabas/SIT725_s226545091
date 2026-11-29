@@ -26,12 +26,13 @@ nav .brand-logo img {
 
 .main-body {
     background-color: #A5D6A7;
-    color: #1B5E20;
+    color: #000000;
     min-height: calc(100vh - 64px);
     padding-bottom: 40px;
 }
 
 #heading {
+    color: #000000;
     font-size: 3.2rem;
     font-weight: 500;
 }
@@ -57,12 +58,12 @@ nav .brand-logo img {
 }
 
 .card-reveal {
-    color: black;
+    color: #000000;
 }
 
 .card-reveal .card-title,
 .card-reveal p {
-    color: black;
+    color: #000000;
 }
 
 #formSubmit {
@@ -71,11 +72,11 @@ nav .brand-logo img {
 
 .scientific-name {
     font-style: italic;
-    color: #616161;
+    color: #000000;
 }
 
 .care-level {
-    color: #2E7D32;
+    color: #000000;
     font-weight: 500;
 }
 
@@ -90,4 +91,20 @@ nav .brand-logo img {
 
 #plant-count {
     font-weight: 500;
+}
+
+.card .card-content,
+.card .card-title,
+.card .card-content p {
+    color: #000000 !important;
+}
+
+.modal,
+.modal h5,
+.modal input,
+.modal textarea,
+.modal label,
+.modal .select-dropdown,
+.modal [type="checkbox"] + span:not(.lever) {
+    color: #000000 !important;
 }
