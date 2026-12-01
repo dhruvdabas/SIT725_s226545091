@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books Catalog</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Books Catalog</h1>
+        <p>SIT725 Task 5.1P &ndash; MVC strategy</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>All Books</h2>
+            <p id="status">Loading books...</p>
+            <ul id="book-list"></ul>
+        </section>
+
+        <section id="book-details" hidden>
+            <h2>Book Details</h2>
+            <div id="details-content"></div>
+        </section>
+    </main>
+
+    <script>
+        const statusEl = document.getElementById('status');
+        const listEl = document.getElementById('book-list');
+        const detailsSection = document.getElementById('book-details');
+        const detailsEl = document.getElementById('details-content');
+
+        // On load: fetch("/api/books") and render a list showing title and author
+        window.addEventListener('load', () => {
+            fetch('/api/books')
+                .then(res => res.json())
+                .then(result => {
+                    const books = result.data;
+                    statusEl.textContent = books.length + ' books loaded from GET /api/books';
+
+                    books.forEach(book => {
+                        const li = document.createElement('li');
+                        li.innerHTML = '<span class="title"></span> <span class="by">by</span> <span class="author"></span>';
+                        li.querySelector('.title').textContent = book.title;
+                        li.querySelector('.author').textContent = book.author;
+                        li.addEventListener('click', () => showBook(book.id));
+                        listEl.appendChild(li);
+                    });
+                })
+                .catch(err => {
+                    statusEl.textContent = 'Could not load books: ' + err.message;
+                });
+        });
+
+        // Click a book: fetch("/api/books/:id") and show all of its fields
+        function showBook(id) {
+            fetch('/api/books/' + id)
+                .then(res => res.json())
+                .then(result => {
+                    if (result.statusCode !== 200) {
+                        detailsEl.textContent = result.message;
+                    } else {
+                        const book = result.data;
+                        detailsEl.innerHTML =
+                            '<h3></h3>' +
+                            '<p><strong>Author:</strong> <span data-f="author"></span></p>' +
+                            '<p><strong>Year:</strong> <span data-f="year"></span></p>' +
+                            '<p><strong>Genre:</strong> <span data-f="genre"></span></p>' +
+                            '<p><strong>ID:</strong> <span data-f="id"></span></p>' +
+                            '<p data-f="summary"></p>';
+                        detailsEl.querySelector('h3').textContent = book.title;
+                        ['author', 'year', 'genre', 'id', 'summary'].forEach(f => {
+                            detailsEl.querySelector('[data-f="' + f + '"]').textContent = book[f];
+                        });
+                    }
+                    detailsSection.hidden = false;
+                })
+                .catch(err => {
+                    detailsEl.textContent = 'Could not load book: ' + err.message;
+                    detailsSection.hidden = false;
+                });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    background: #f4f6f8;
+    color: #222;
+}
+
+header {
+    background: #00707c;
+    color: #fff;
+    padding: 20px 40px;
+}
+
+header h1 {
+    margin: 0 0 4px;
+}
+
+header p {
+    margin: 0;
+}
+
+main {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+section {
+    background: #fff;
+    border-radius: 6px;
+    padding: 16px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+#status {
+    color: #555;
+    font-style: italic;
+}
+
+#book-list {
+    list-style: none;
+    padding: 0;
+}
+
+#book-list li {
+    padding: 12px;
+    border-bottom: 1px solid #e2e2e2;
+    cursor: pointer;
+}
+
+#book-list li:hover {
+    background: #eef7f8;
+}
+
+#book-list .title {
+    font-weight: bold;
+}
+
+#book-list .by {
+    color: #777;
+}
+
+#details-content h3 {
+    margin-top: 0;
+    color: #00707c;
+}
