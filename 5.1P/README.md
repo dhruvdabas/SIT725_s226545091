@@ -73,3 +73,4 @@ The terminal shows `App listening to: 3000`. Open:
 | `04-api-books-json.png` | JSON from `GET /api/books` |
 | `05-api-book-by-id-json.png` | JSON from `GET /api/books/b2` |
 | `06-api-book-not-found.png` | `GET /api/books/b99` returns `404 Book not found` |
+| `07-github-5.1P-folder.png` | The 5.1P folder on GitHub after the push |
