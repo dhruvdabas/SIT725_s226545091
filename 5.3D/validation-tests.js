@@ -238,7 +238,7 @@ async function run() {
     ["title 201 characters", { title: "a".repeat(201) }, ["LENGTH", "BOUNDARY"]],
 
     ["author missing", { author: undefined }, ["REQUIRED"]],
-    ["author not a string", { author: { $gt: "" } }, ["TYPE"]],
+    ["author not a string", { author: true }, ["TYPE"]],
     ["author 1 character", { author: "a" }, ["LENGTH", "BOUNDARY"]],
     ["author 101 characters", { author: "a".repeat(101) }, ["LENGTH", "BOUNDARY"]],
     ["author with digits", { author: "Auth0r 99" }, []],
@@ -254,7 +254,7 @@ async function run() {
     ["genre not in the list", { genre: "Cooking Show" }, []],
 
     ["summary missing", { summary: undefined }, ["REQUIRED"]],
-    ["summary not a string", { summary: true }, ["TYPE"]],
+    ["summary not a string", { summary: 1234567890123 }, ["TYPE"]],
     ["summary 9 characters", { summary: "a".repeat(9) }, ["LENGTH", "BOUNDARY"]],
     ["summary 1001 characters", { summary: "a".repeat(1001) }, ["LENGTH", "BOUNDARY"]],
 
@@ -290,6 +290,7 @@ async function run() {
     ["id missing", undefined, ["REQUIRED"]],
     ["id not a string", 12345, ["TYPE"]],
     ["id in the wrong format", "book-1", []],
+    ["id starting with 0", "b0123", []],
     ["id with 16 digits", "b" + "1".repeat(16), ["LENGTH", "BOUNDARY"]]
   ];
 
