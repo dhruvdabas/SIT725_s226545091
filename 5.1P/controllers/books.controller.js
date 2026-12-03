@@ -1,10 +1,14 @@
-// Controller: receives the request, asks the service for data, sends the response.
-
+// Import the service
 const booksService = require('../services/books.service');
 
+// Controller uses the service to get data
 exports.getAllBooks = (req, res) => {
-    const books = booksService.getAllBooks();
-    res.status(200).json({ statusCode: 200, data: books, message: 'Success' });
+    const items = booksService.getAllBooks();
+    res.status(200).json({
+        statusCode: 200,
+        data: items,
+        message: 'Books retrieved using service'
+    });
 };
 
 exports.getBookById = (req, res) => {
@@ -14,5 +18,9 @@ exports.getBookById = (req, res) => {
         return res.status(404).json({ statusCode: 404, message: 'Book not found' });
     }
 
-    res.status(200).json({ statusCode: 200, data: book, message: 'Success' });
+    res.status(200).json({
+        statusCode: 200,
+        data: book,
+        message: 'Book retrieved using service'
+    });
 };

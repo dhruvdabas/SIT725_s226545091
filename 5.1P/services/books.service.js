@@ -44,13 +44,13 @@ const books = [
     }
 ];
 
-function getAllBooks() {
+const getAllBooks = () => {
     return books;
-}
+};
 
-function getBookById(id) {
+const getBookById = (id) => {
     return books.find(book => book.id === id);
-}
+};
 
 module.exports = {
     getAllBooks,
