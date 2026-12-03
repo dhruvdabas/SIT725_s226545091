@@ -2,7 +2,7 @@
 
 SIT725 Applied Software Engineering, Task 5.1P.
 
-A minimal, **read-only** "Books" catalog built with the same MVC layout as the Week 5 practical: an Express API split into **routes → controllers → services**, and a vanilla HTML/CSS/JS client in `/public` that loads the data with `fetch`.
+A minimal, **read-only** "Books" catalog built with an MVC layout: an Express API split into **routes → controllers → services**, and a vanilla HTML/CSS/JS client in `/public` that loads the data with `fetch`.
 
 Only **Node.js + Express** are used on the server, and only **vanilla HTML/CSS/JS** in `/public` (no React, Vue, Bootstrap, Tailwind or other libraries).
 
