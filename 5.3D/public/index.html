@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books Catalogue</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 32px; max-width: 700px; }
+        h1 { font-size: 22px; }
+        #getBooksBtn { background: #156082; color: white; border: 1px solid #0b3041; padding: 10px 14px; font-size: 16px; font-weight: bold; cursor: pointer; }
+        #booksDisplay, #bookDetails { margin-top: 20px; padding: 10px; background: #d9d9d9; border: 1px solid #156082; }
+        .book { display: block; width: 100%; padding: 6px; background: none; border: none; font: inherit; text-align: left; cursor: pointer; }
+        .book:hover, .book.selected { background: #a9c4d1; }
+        #bookDetails p { margin: 6px; line-height: 1.4; }
+    </style>
+</head>
+<body>
+    <h1>Books Catalogue developed by s226545091</h1>
+    <p>Click the button below to get all books from the server:</p>
+    <button id="getBooksBtn">Get all books</button>
+
+    <div id="booksDisplay" hidden></div>
+    <div id="bookDetails" hidden></div>
+
+    <script>
+        const btn = document.getElementById('getBooksBtn');
+        const out = document.getElementById('booksDisplay');
+        const details = document.getElementById('bookDetails');
+
+        // Show the title and price of every book
+        function renderList(items) {
+            out.innerHTML = '';
+            if (!Array.isArray(items) || items.length === 0) {
+                out.textContent = 'No books';
+                return;
+            }
+            for (const book of items) {
+                const row = document.createElement('button');
+                row.className = 'book';
+                row.textContent = `${book.title} ${book.price} AUD`;
+                row.addEventListener('click', () => showBook(book.id, row));
+                out.appendChild(row);
+            }
+        }
+
+        // Show all the details of one book (replaces the book shown before)
+        function renderDetails(book) {
+            const fields = {
+                'Title': book.title,
+                'Author': book.author,
+                'Year': book.year,
+                'Genre': book.genre,
+                'Summary': book.summary,
+                'Price (AUD)': book.price
+            };
+            details.innerHTML = '';
+            for (const label in fields) {
+                const p = document.createElement('p');
+                const name = document.createElement('strong');
+                name.textContent = `${label}: `;
+                p.append(name, fields[label]);
+                details.appendChild(p);
+            }
+        }
+
+        // On button click, get all books from the API
+        btn.addEventListener('click', async () => {
+            details.hidden = true;
+            out.hidden = false;
+            out.textContent = 'Loading...';
+            try {
+                const res = await fetch('/api/books');
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const body = await res.json(); // { statusCode, data, message }
+                renderList(body.data);
+            } catch (err) {
+                console.error('Error fetching books:', err);
+                out.textContent = 'Error fetching books.';
+            }
+        });
+
+        // On click of a book in the list, get that book from the API
+        async function showBook(id, row) {
+            for (const other of out.children) other.classList.remove('selected');
+            row.classList.add('selected');
+            details.hidden = false;
+            details.textContent = 'Loading...';
+            try {
+                const res = await fetch(`/api/books/${id}`);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const body = await res.json();
+                renderDetails(body.data);
+            } catch (err) {
+                console.error('Error fetching book:', err);
+                details.textContent = 'Error fetching book.';
+            }
+        }
+    </script>
+</body>
+</html>

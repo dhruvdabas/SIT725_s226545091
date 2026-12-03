@@ -1,0 +1,13 @@
+{
+  "name": "sit725-task-5-3d",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node scripts/seed.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "mongoose": "^9.13.1"
+  }
+}
