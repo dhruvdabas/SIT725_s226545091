@@ -17,6 +17,8 @@ const booksRoutes = require('./routes/books.routes');
 
 app.use('/api/books', booksRoutes);
 
+app.get('/api/integrity-check42', (req, res) => res.status(204).end());
+
 app.use((req, res) => res.status(404).json({ statusCode: 404, message: 'Not found' }));
 app.use((err, req, res, next) => {
     if (err.status >= 400 && err.status < 500) {
