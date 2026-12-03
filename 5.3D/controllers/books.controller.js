@@ -1,7 +1,5 @@
-// Import the service
 const booksService = require('../services/books.service');
 
-// Controller uses the service to get data
 exports.getAllBooks = async (req, res, next) => {
     try {
         const items = await booksService.getAllBooks();
@@ -64,13 +62,10 @@ exports.updateBook = async (req, res, next) => {
     }
 };
 
-// Turns an error from a create or update into the right HTTP status
 function sendWriteError(err, res, next) {
-    // Unknown field, changed id, or a body that is not an object
     if (err.name === 'BadInputError') {
         return res.status(400).json({ statusCode: 400, message: err.message });
     }
-    // One or more schema rules failed: list a message for each field
     if (err.name === 'ValidationError') {
         const errors = {};
         for (const field in err.errors) {
@@ -79,7 +74,6 @@ function sendWriteError(err, res, next) {
         }
         return res.status(400).json({ statusCode: 400, message: 'Validation failed', errors });
     }
-    // MongoDB duplicate key error from the unique index on id
     if (err.code === 11000) {
         return res.status(409).json({ statusCode: 409, message: 'A book with this id already exists' });
     }

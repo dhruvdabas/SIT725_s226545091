@@ -1,4 +1,3 @@
-// Model: defines what a book looks like in MongoDB and the rules each field must follow
 const mongoose = require('mongoose');
 
 const GENRES = [
@@ -6,7 +5,6 @@ const GENRES = [
     'Romance', 'Horror', 'Poetry', 'Biography', 'History', 'Non-Fiction', 'Children', 'Other'
 ];
 
-// "cast: false" stops Mongoose from quietly converting types (e.g. 123 to "123")
 const BookSchema = new mongoose.Schema({
     id: {
         type: String,
@@ -39,7 +37,6 @@ const BookSchema = new mongoose.Schema({
         min: [1450, 'year must be 1450 or later'],
         validate: [
             { validator: Number.isInteger, message: 'year must be a whole number' },
-            // Checked on every save, so the limit moves forward each year
             { validator: v => v <= new Date().getFullYear(), message: 'year cannot be in the future' }
         ]
     },
@@ -57,7 +54,6 @@ const BookSchema = new mongoose.Schema({
         minlength: [10, 'summary must be at least 10 characters'],
         maxlength: [1000, 'summary must be at most 1000 characters']
     },
-    // Price in AUD. Stored as Decimal128, read back as a string such as "29.99"
     price: {
         type: mongoose.Schema.Types.Decimal128,
         required: [true, 'price is required'],
@@ -69,7 +65,6 @@ const BookSchema = new mongoose.Schema({
         ]
     }
 }, {
-    // "id" is our own field (b1, b2, ...), so turn off Mongoose's built-in id
     id: false,
     toJSON: {
         getters: true,

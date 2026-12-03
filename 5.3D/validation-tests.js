@@ -231,9 +231,6 @@ async function run() {
   let testNumber = 5;
   const nextId = () => `T${String(++testNumber).padStart(2, "0")}`;
 
-  // ---- Field rules: each one is sent to CREATE and to UPDATE ----
-  // Only the named field is changed, so nothing else can cause the 400.
-  // (undefined removes the field from the JSON body)
   const invalidFields = [
     ["title missing", { title: undefined }, ["REQUIRED"]],
     ["title only spaces", { title: "   " }, ["REQUIRED"]],
@@ -289,7 +286,6 @@ async function run() {
     });
   }
 
-  // ---- id rules (CREATE only, because id cannot be changed on UPDATE) ----
   const invalidIds = [
     ["id missing", undefined, ["REQUIRED"]],
     ["id not a string", 12345, ["TYPE"]],
@@ -309,7 +305,6 @@ async function run() {
     });
   }
 
-  // ---- Database fields and operators are refused too ----
   await test({
     id: nextId(),
     name: "CREATE with _id",
@@ -329,7 +324,6 @@ async function run() {
     tags: ["UPDATE_FAIL", "UNKNOWN_UPDATE"]
   });
 
-  // ---- Update a book that does not exist ----
   await test({
     id: nextId(),
     name: "UPDATE book not found",
@@ -340,7 +334,6 @@ async function run() {
     tags: ["UPDATE_FAIL"]
   });
 
-  // ---- Values exactly on the limits are accepted ----
   await test({
     id: nextId(),
     name: "UPDATE all fields at minimum",
@@ -363,7 +356,6 @@ async function run() {
     tags: ["BOUNDARY"]
   });
 
-  // ---- Valid update ----
   await test({
     id: nextId(),
     name: "Valid update",

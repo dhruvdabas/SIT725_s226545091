@@ -27,7 +27,6 @@
         const out = document.getElementById('booksDisplay');
         const details = document.getElementById('bookDetails');
 
-        // Show the title and price of every book
         function renderList(items) {
             out.innerHTML = '';
             if (!Array.isArray(items) || items.length === 0) {
@@ -43,7 +42,6 @@
             }
         }
 
-        // Show all the details of one book (replaces the book shown before)
         function renderDetails(book) {
             const fields = {
                 'Title': book.title,
@@ -63,7 +61,6 @@
             }
         }
 
-        // On button click, get all books from the API
         btn.addEventListener('click', async () => {
             details.hidden = true;
             out.hidden = false;
@@ -71,7 +68,7 @@
             try {
                 const res = await fetch('/api/books');
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                const body = await res.json(); // { statusCode, data, message }
+                const body = await res.json();
                 renderList(body.data);
             } catch (err) {
                 console.error('Error fetching books:', err);
@@ -79,7 +76,6 @@
             }
         });
 
-        // On click of a book in the list, get that book from the API
         async function showBook(id, row) {
             for (const other of out.children) other.classList.remove('selected');
             row.classList.add('selected');

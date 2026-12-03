@@ -1,19 +1,14 @@
-// Service layer: reads and writes the books in MongoDB using the Book model.
-// No Express code here - only data access.
 const Book = require('../models/book.model');
 
-// The only fields a client may send
 const EDITABLE_FIELDS = ['title', 'author', 'year', 'genre', 'summary', 'price'];
 const ALLOWED_FIELDS = ['id', ...EDITABLE_FIELDS];
 
-// An error the controller turns into 400 Bad Request
 const badInput = (message) => {
     const err = new Error(message);
     err.name = 'BadInputError';
     return err;
 };
 
-// Safe write: refuse the whole request if it has any field we do not know
 const checkFields = (data) => {
     if (!data || typeof data !== 'object' || Array.isArray(data)) {
         throw badInput('Request body must be a JSON object');
@@ -34,10 +29,9 @@ const getBookById = (id) => {
 
 const createBook = async (data) => {
     checkFields(data);
-    return new Book(data).save(); // save() runs the schema rules
+    return new Book(data).save();
 };
 
-// Replaces every editable field, so a missing field fails its "required" rule
 const updateBook = async (id, data) => {
     checkFields(data);
 
@@ -50,7 +44,7 @@ const updateBook = async (id, data) => {
     for (const field of EDITABLE_FIELDS) {
         book.set(field, data[field]);
     }
-    return book.save(); // save() runs the same schema rules as create
+    return book.save();
 };
 
 module.exports = {

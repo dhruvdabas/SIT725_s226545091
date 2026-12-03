@@ -1,4 +1,3 @@
-// Fills the booksDB database with the five books. Run with: npm run seed
 const mongoose = require('mongoose');
 const Book = require('../models/book.model');
 
@@ -54,7 +53,6 @@ const books = [
     try {
         await mongoose.connect('mongodb://localhost:27017/booksDB');
 
-        // Clear the old books, then insert the new ones
         await Book.deleteMany({});
         const inserted = await Book.insertMany(books);
 
