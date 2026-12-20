@@ -1,0 +1,17 @@
+{
+  "name": "sit725-task-6-1c",
+  "version": "1.0.0",
+  "description": "SIT725 Task 6.1C - Express calculator API tested with Mocha and Chai",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "mocha \"test/**/*.test.js\""
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "chai": "^4.5.0",
+    "mocha": "^12.0.3"
+  }
+}
