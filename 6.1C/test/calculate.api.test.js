@@ -63,13 +63,15 @@ describe('POST /calculate endpoint', () => {
 
   describe('edge cases', () => {
     it('returns 400 for an empty body', async () => {
-      const { status } = await post({});
+      const { status, body } = await post({});
       expect(status).to.equal(400);
+      expect(body.error).to.equal('operation must be add, subtract, multiply or divide');
     });
 
     it('does not treat a built-in object property as an operation', async () => {
-      const { status } = await post({ operation: 'constructor', a: 1, b: 2 });
+      const { status, body } = await post({ operation: 'constructor', a: 1, b: 2 });
       expect(status).to.equal(400);
+      expect(body.error).to.equal('operation must be add, subtract, multiply or divide');
     });
 
     it('handles negative decimals', async () => {
