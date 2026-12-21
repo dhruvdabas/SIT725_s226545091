@@ -1,0 +1,89 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1f2933;
+  background: #f3f5f7;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px;
+  color: #fff;
+  background: #17494d;
+}
+
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 24px; }
+h2 { margin-bottom: 8px; font-size: 18px; }
+
+.status { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.badge {
+  padding: 6px 12px;
+  font-size: 14px;
+  border-radius: 6px;
+  background: #2b6469;
+}
+.badge.online { background: #1b7a43; }
+.badge.offline { background: #a83232; }
+
+main { max-width: 1040px; margin: 0 auto; padding: 16px 24px; }
+
+#notice { min-height: 40px; margin-bottom: 12px; padding: 10px 14px; border-radius: 6px; }
+#notice.warning { color: #6b4300; background: #ffe7b3; }
+#notice.error { color: #7d1f1f; background: #fbd5d5; }
+
+#items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+article {
+  padding: 16px;
+  border: 1px solid #d5dbe1;
+  border-radius: 8px;
+  background: #fff;
+}
+article.low { border-color: #d98e04; }
+article.sold-out { border-color: #b23b3b; background: #f7eeee; }
+article.changed { animation: flash 1s ease-out; }
+
+.price { margin: 4px 0; color: #52606d; }
+.stock { margin-bottom: 12px; font-size: 20px; font-weight: bold; color: #1b7a43; }
+.low .stock { color: #945f00; }
+.sold-out .stock { color: #a83232; }
+
+button {
+  padding: 8px 14px;
+  font-size: 14px;
+  border: 1px solid #17494d;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.buy { color: #fff; background: #17494d; }
+.restock { color: #17494d; background: #fff; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.activity {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid #d5dbe1;
+  border-radius: 8px;
+  background: #fff;
+}
+.activity ul { margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.6; }
+
+@keyframes flash {
+  from { background: #bfe5d0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  article.changed { animation: none; }
+}
